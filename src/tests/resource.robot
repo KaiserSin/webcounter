@@ -24,3 +24,13 @@ Open And Configure Browser
         Set Selenium Speed  ${DELAY}
     END
     Open Browser  browser=${BROWSER}  options=${options}
+
+Reset Counter
+    Go To  ${HOME_URL}
+    Wait Until Element Is Visible  css=form[action="/reset"] button
+    Click Button  Nollaa
+    Wait Until Page Contains  nappia painettu 0 kertaa
+
+Prepare Suite
+    Open And Configure Browser
+    Reset Counter
