@@ -7,5 +7,5 @@ Suite Teardown  Close Browser
 When counter is set it shows the provided value
     Go To  ${HOME_URL}
     Input Text  name=value  7
-    Click Button  Aseta
+    Click Button  aseta
     Page Should Contain  nappia painettu 7 kertaa

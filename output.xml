@@ -1,26 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.3.2 (Python 3.12.3 on linux)" generated="2025-11-17T16:07:38.006464" rpa="false" schemaversion="5">
+<robot generator="Robot 7.3.2 (Python 3.12.3 on linux)" generated="2025-11-17T20:40:05.348456" rpa="false" schemaversion="5">
 <suite id="s1" name="Tests" source="/home/badboy123/Desktop/ohjelmistotuotanto/webcounter/src/tests">
 <suite id="s1-s1" name="Increment" source="/home/badboy123/Desktop/ohjelmistotuotanto/webcounter/src/tests/increment.robot">
-<kw name="Open And Configure Browser" owner="resource" type="SETUP">
+<kw name="Prepare Suite" owner="resource" type="SETUP">
+<kw name="Open And Configure Browser" owner="resource">
 <if>
 <branch type="IF" condition="$BROWSER == 'chrome'">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2025-11-17T16:07:38.228411" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x76e0014aa750&gt;</msg>
+<msg time="2025-11-17T20:40:05.532487" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x7336be9af350&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2025-11-17T16:07:38.228003" elapsed="0.000470"/>
+<status status="PASS" start="2025-11-17T20:40:05.532158" elapsed="0.000383"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--incognito</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2025-11-17T16:07:38.228662" elapsed="0.000216"/>
+<status status="PASS" start="2025-11-17T20:40:05.532703" elapsed="0.000181"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:38.227185" elapsed="0.001783"/>
+<status status="PASS" start="2025-11-17T20:40:05.531580" elapsed="0.001376"/>
 </branch>
 <branch type="ELSE IF" condition="$BROWSER == 'firefox'">
 <kw name="Evaluate" owner="BuiltIn">
@@ -28,128 +29,156 @@
 <arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2025-11-17T16:07:38.229193" elapsed="0.000041"/>
+<status status="NOT RUN" start="2025-11-17T20:40:05.533242" elapsed="0.000058"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--private-window</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="NOT RUN" start="2025-11-17T16:07:38.229365" elapsed="0.000040"/>
+<status status="NOT RUN" start="2025-11-17T20:40:05.533425" elapsed="0.000042"/>
 </kw>
-<status status="NOT RUN" start="2025-11-17T16:07:38.229039" elapsed="0.000430"/>
+<status status="NOT RUN" start="2025-11-17T20:40:05.533034" elapsed="0.000486"/>
 </branch>
-<status status="PASS" start="2025-11-17T16:07:38.227144" elapsed="0.002382"/>
+<status status="PASS" start="2025-11-17T20:40:05.531554" elapsed="0.002022"/>
 </if>
 <if>
 <branch type="IF" condition="$HEADLESS == 'true'">
 <kw name="Set Selenium Speed" owner="SeleniumLibrary">
 <arg>0.05 seconds</arg>
 <doc>Sets the delay that is waited after each Selenium command.</doc>
-<status status="PASS" start="2025-11-17T16:07:38.229865" elapsed="0.000272"/>
+<status status="PASS" start="2025-11-17T20:40:05.533960" elapsed="0.000341"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2025-11-17T16:07:38.230285" elapsed="0.000206"/>
+<status status="PASS" start="2025-11-17T20:40:05.534438" elapsed="0.000212"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:38.229613" elapsed="0.000948"/>
+<status status="PASS" start="2025-11-17T20:40:05.533682" elapsed="0.001070"/>
 </branch>
 <branch type="ELSE">
 <kw name="Set Selenium Speed" owner="SeleniumLibrary">
 <arg>${DELAY}</arg>
 <doc>Sets the delay that is waited after each Selenium command.</doc>
-<status status="NOT RUN" start="2025-11-17T16:07:38.230757" elapsed="0.000040"/>
+<status status="NOT RUN" start="2025-11-17T20:40:05.534984" elapsed="0.000054"/>
 </kw>
-<status status="NOT RUN" start="2025-11-17T16:07:38.230623" elapsed="0.000230"/>
+<status status="NOT RUN" start="2025-11-17T20:40:05.534825" elapsed="0.000288"/>
 </branch>
-<status status="PASS" start="2025-11-17T16:07:38.229589" elapsed="0.001311"/>
+<status status="PASS" start="2025-11-17T20:40:05.533646" elapsed="0.001532"/>
 </if>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:38.231390" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<msg time="2025-11-17T20:40:05.535753" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
 <arg>browser=${BROWSER}</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-11-17T16:07:38.231058" elapsed="0.632186"/>
+<status status="PASS" start="2025-11-17T20:40:05.535331" elapsed="0.533155"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:38.226885" elapsed="0.636523"/>
+<status status="PASS" start="2025-11-17T20:40:05.531408" elapsed="0.537369"/>
+</kw>
+<kw name="Reset Counter" owner="resource">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:06.069791" level="INFO">Opening url 'http://localhost:5001'</msg>
+<arg>${HOME_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-17T20:40:06.069552" elapsed="0.100352"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=form[action="/reset"] button</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-11-17T20:40:06.170438" elapsed="0.130538"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:06.301807" level="INFO">Clicking button 'Nollaa'.</msg>
+<arg>Nollaa</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T20:40:06.301353" elapsed="0.370285"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>nappia painettu 0 kertaa</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-17T20:40:06.671825" elapsed="0.064564"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:06.069204" elapsed="0.667312"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:05.531017" elapsed="1.205567"/>
 </kw>
 <test id="s1-s1-t1" name="At start the counter is zero" line="7">
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:38.864647" level="INFO">Opening url 'http://localhost:5001'</msg>
+<msg time="2025-11-17T20:40:06.737276" level="INFO">Opening url 'http://localhost:5001'</msg>
 <arg>${HOME_URL}</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2025-11-17T16:07:38.864281" elapsed="0.154045"/>
+<status status="PASS" start="2025-11-17T20:40:06.737073" elapsed="0.087931"/>
 </kw>
 <kw name="Title Should Be" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:39.092219" level="INFO">Page title is 'Laskuri'.</msg>
+<msg time="2025-11-17T20:40:06.883472" level="INFO">Page title is 'Laskuri'.</msg>
 <arg>Laskuri</arg>
 <doc>Verifies that the current page title equals ``title``.</doc>
-<status status="PASS" start="2025-11-17T16:07:39.019298" elapsed="0.073286"/>
+<status status="PASS" start="2025-11-17T20:40:06.825493" elapsed="0.058358"/>
 </kw>
 <kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:39.258948" level="INFO">Current page contains text 'nappia painettu 0 kertaa'.</msg>
+<msg time="2025-11-17T20:40:07.029721" level="INFO">Current page contains text 'nappia painettu 0 kertaa'.</msg>
 <arg>nappia painettu 0 kertaa</arg>
 <doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2025-11-17T16:07:39.093436" elapsed="0.165901"/>
+<status status="PASS" start="2025-11-17T20:40:06.885035" elapsed="0.145388"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:38.863532" elapsed="0.396538"/>
+<status status="PASS" start="2025-11-17T20:40:06.736665" elapsed="0.294874"/>
 </test>
 <test id="s1-s1-t2" name="When button pressed twice the counter is two" line="12">
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:39.263541" level="INFO">Opening url 'http://localhost:5001'</msg>
+<msg time="2025-11-17T20:40:07.036320" level="INFO">Opening url 'http://localhost:5001'</msg>
 <arg>${HOME_URL}</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2025-11-17T16:07:39.262853" elapsed="0.122334"/>
+<status status="PASS" start="2025-11-17T20:40:07.035075" elapsed="0.111855"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:39.387082" level="INFO">Clicking button 'Paina'.</msg>
+<msg time="2025-11-17T20:40:07.147491" level="INFO">Clicking button 'Paina'.</msg>
 <arg>Paina</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2025-11-17T16:07:39.385923" elapsed="0.599140"/>
+<status status="PASS" start="2025-11-17T20:40:07.147269" elapsed="0.349983"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:39.986689" level="INFO">Clicking button 'Paina'.</msg>
+<msg time="2025-11-17T20:40:07.497986" level="INFO">Clicking button 'Paina'.</msg>
 <arg>Paina</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2025-11-17T16:07:39.985835" elapsed="0.511375"/>
+<status status="PASS" start="2025-11-17T20:40:07.497635" elapsed="0.328699"/>
 </kw>
 <kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:40.656140" level="INFO">Current page contains text 'nappia painettu 2 kertaa'.</msg>
+<msg time="2025-11-17T20:40:07.958209" level="INFO">Current page contains text 'nappia painettu 2 kertaa'.</msg>
 <arg>nappia painettu 2 kertaa</arg>
 <doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2025-11-17T16:07:40.498157" elapsed="0.158337"/>
+<status status="PASS" start="2025-11-17T20:40:07.827943" elapsed="0.130429"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:39.261038" elapsed="1.396216"/>
+<status status="PASS" start="2025-11-17T20:40:07.032879" elapsed="0.925844"/>
 </test>
 <kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-11-17T16:07:40.659213" elapsed="0.217877"/>
+<status status="PASS" start="2025-11-17T20:40:07.959855" elapsed="0.151255"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:38.041224" elapsed="2.835966"/>
+<status status="PASS" start="2025-11-17T20:40:05.380590" elapsed="2.730614"/>
 </suite>
 <suite id="s1-s2" name="Reset" source="/home/badboy123/Desktop/ohjelmistotuotanto/webcounter/src/tests/reset.robot">
-<kw name="Open And Configure Browser" owner="resource" type="SETUP">
+<kw name="Prepare Suite" owner="resource" type="SETUP">
+<kw name="Open And Configure Browser" owner="resource">
 <if>
 <branch type="IF" condition="$BROWSER == 'chrome'">
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2025-11-17T16:07:40.881505" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x76e0015013d0&gt;</msg>
+<msg time="2025-11-17T20:40:08.114797" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x7336be9c37d0&gt;</msg>
 <var>${options}</var>
 <arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2025-11-17T16:07:40.881158" elapsed="0.000396"/>
+<status status="PASS" start="2025-11-17T20:40:08.114549" elapsed="0.000344"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--incognito</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2025-11-17T16:07:40.881708" elapsed="0.000195"/>
+<status status="PASS" start="2025-11-17T20:40:08.115010" elapsed="0.000155"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:40.880858" elapsed="0.001125"/>
+<status status="PASS" start="2025-11-17T20:40:08.114333" elapsed="0.000884"/>
 </branch>
 <branch type="ELSE IF" condition="$BROWSER == 'firefox'">
 <kw name="Evaluate" owner="BuiltIn">
@@ -157,99 +186,276 @@
 <arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
 <arg>sys</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2025-11-17T16:07:40.882183" elapsed="0.000040"/>
+<status status="NOT RUN" start="2025-11-17T20:40:08.115369" elapsed="0.000029"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--private-window</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="NOT RUN" start="2025-11-17T16:07:40.882350" elapsed="0.000037"/>
+<status status="NOT RUN" start="2025-11-17T20:40:08.115491" elapsed="0.000029"/>
 </kw>
-<status status="NOT RUN" start="2025-11-17T16:07:40.882045" elapsed="0.000399"/>
+<status status="NOT RUN" start="2025-11-17T20:40:08.115269" elapsed="0.000295"/>
 </branch>
-<status status="PASS" start="2025-11-17T16:07:40.880821" elapsed="0.001755"/>
+<status status="PASS" start="2025-11-17T20:40:08.114296" elapsed="0.001305"/>
 </if>
 <if>
 <branch type="IF" condition="$HEADLESS == 'true'">
 <kw name="Set Selenium Speed" owner="SeleniumLibrary">
 <arg>0.05 seconds</arg>
 <doc>Sets the delay that is waited after each Selenium command.</doc>
-<status status="PASS" start="2025-11-17T16:07:40.882908" elapsed="0.000501"/>
+<status status="PASS" start="2025-11-17T20:40:08.115838" elapsed="0.000188"/>
 </kw>
 <kw name="Call Method" owner="BuiltIn">
 <arg>${options}</arg>
 <arg>add_argument</arg>
 <arg>--headless</arg>
 <doc>Calls the named method of the given object with the provided arguments.</doc>
-<status status="PASS" start="2025-11-17T16:07:40.883632" elapsed="0.000289"/>
+<status status="PASS" start="2025-11-17T20:40:08.116128" elapsed="0.000169"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:40.882665" elapsed="0.001354"/>
+<status status="PASS" start="2025-11-17T20:40:08.115660" elapsed="0.000688"/>
 </branch>
 <branch type="ELSE">
 <kw name="Set Selenium Speed" owner="SeleniumLibrary">
 <arg>${DELAY}</arg>
 <doc>Sets the delay that is waited after each Selenium command.</doc>
-<status status="NOT RUN" start="2025-11-17T16:07:40.884228" elapsed="0.000042"/>
+<status status="NOT RUN" start="2025-11-17T20:40:08.116487" elapsed="0.000029"/>
 </kw>
-<status status="NOT RUN" start="2025-11-17T16:07:40.884082" elapsed="0.000244"/>
+<status status="NOT RUN" start="2025-11-17T20:40:08.116389" elapsed="0.000167"/>
 </branch>
-<status status="PASS" start="2025-11-17T16:07:40.882642" elapsed="0.001732"/>
+<status status="PASS" start="2025-11-17T20:40:08.115643" elapsed="0.000946"/>
 </if>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:40.884838" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<msg time="2025-11-17T20:40:08.116928" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
 <arg>browser=${BROWSER}</arg>
 <arg>options=${options}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2025-11-17T16:07:40.884515" elapsed="0.784699"/>
+<status status="PASS" start="2025-11-17T20:40:08.116694" elapsed="0.567669"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:40.880617" elapsed="0.788766"/>
+<status status="PASS" start="2025-11-17T20:40:08.113979" elapsed="0.570824"/>
+</kw>
+<kw name="Reset Counter" owner="resource">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:08.686560" level="INFO">Opening url 'http://localhost:5001'</msg>
+<arg>${HOME_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-17T20:40:08.686063" elapsed="0.108765"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=form[action="/reset"] button</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-11-17T20:40:08.795071" elapsed="0.159269"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:08.955769" level="INFO">Clicking button 'Nollaa'.</msg>
+<arg>Nollaa</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T20:40:08.955047" elapsed="0.362823"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>nappia painettu 0 kertaa</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-17T20:40:09.318440" elapsed="0.065421"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:08.685381" elapsed="0.698973"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:08.113669" elapsed="1.270925"/>
 </kw>
 <test id="s1-s2-t1" name="When counter has a nonzero value and it is reset the value becomes zero" line="7">
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:41.670386" level="INFO">Opening url 'http://localhost:5001'</msg>
+<msg time="2025-11-17T20:40:09.387293" level="INFO">Opening url 'http://localhost:5001'</msg>
 <arg>${HOME_URL}</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2025-11-17T16:07:41.670113" elapsed="0.116214"/>
-</kw>
-<kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:41.948087" level="INFO">Current page contains text 'nappia painettu 2 kertaa'.</msg>
-<arg>nappia painettu 2 kertaa</arg>
-<doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2025-11-17T16:07:41.787221" elapsed="0.161246"/>
+<status status="PASS" start="2025-11-17T20:40:09.386533" elapsed="0.098225"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:41.950147" level="INFO">Clicking button 'Nollaa'.</msg>
-<arg>Nollaa</arg>
+<msg time="2025-11-17T20:40:09.485774" level="INFO">Clicking button 'Paina'.</msg>
+<arg>Paina</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2025-11-17T16:07:41.949325" elapsed="0.560513"/>
+<status status="PASS" start="2025-11-17T20:40:09.485311" elapsed="0.346326"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:09.832455" level="INFO">Clicking button 'Paina'.</msg>
+<arg>Paina</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T20:40:09.832078" elapsed="0.340724"/>
 </kw>
 <kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2025-11-17T16:07:42.669209" level="INFO">Current page contains text 'nappia painettu 0 kertaa'.</msg>
+<msg time="2025-11-17T20:40:10.292709" level="INFO">Current page contains text 'nappia painettu 2 kertaa'.</msg>
+<arg>nappia painettu 2 kertaa</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-11-17T20:40:10.173033" elapsed="0.119870"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:10.293659" level="INFO">Clicking button 'Nollaa'.</msg>
+<arg>Nollaa</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T20:40:10.293303" elapsed="0.331363"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:10.739963" level="INFO">Current page contains text 'nappia painettu 0 kertaa'.</msg>
 <arg>nappia painettu 0 kertaa</arg>
 <doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2025-11-17T16:07:42.510825" elapsed="0.158752"/>
+<status status="PASS" start="2025-11-17T20:40:10.624904" elapsed="0.115246"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:41.669495" elapsed="1.000873"/>
+<status status="PASS" start="2025-11-17T20:40:09.384812" elapsed="1.355640"/>
 </test>
 <kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2025-11-17T16:07:42.672043" elapsed="0.122961"/>
+<status status="PASS" start="2025-11-17T20:40:10.741361" elapsed="0.106854"/>
 </kw>
-<status status="PASS" start="2025-11-17T16:07:40.877897" elapsed="1.917386"/>
+<status status="PASS" start="2025-11-17T20:40:08.111765" elapsed="2.736541"/>
 </suite>
-<status status="PASS" start="2025-11-17T16:07:38.007802" elapsed="4.789812"/>
+<suite id="s1-s3" name="Set" source="/home/badboy123/Desktop/ohjelmistotuotanto/webcounter/src/tests/set.robot">
+<kw name="Prepare Suite" owner="resource" type="SETUP">
+<kw name="Open And Configure Browser" owner="resource">
+<if>
+<branch type="IF" condition="$BROWSER == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-11-17T20:40:10.853727" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x7336bea000b0&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-11-17T20:40:10.853424" elapsed="0.000349"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--incognito</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-11-17T20:40:10.853920" elapsed="0.000182"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:10.853159" elapsed="0.001081"/>
+</branch>
+<branch type="ELSE IF" condition="$BROWSER == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2025-11-17T20:40:10.854530" elapsed="0.000046"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--private-window</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2025-11-17T20:40:10.854835" elapsed="0.000061"/>
+</kw>
+<status status="NOT RUN" start="2025-11-17T20:40:10.854330" elapsed="0.000670"/>
+</branch>
+<status status="PASS" start="2025-11-17T20:40:10.852882" elapsed="0.002211"/>
+</if>
+<if>
+<branch type="IF" condition="$HEADLESS == 'true'">
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.05 seconds</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-11-17T20:40:10.855712" elapsed="0.000411"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--headless</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-11-17T20:40:10.856384" elapsed="0.000287"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:10.855260" elapsed="0.001510"/>
+</branch>
+<branch type="ELSE">
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="NOT RUN" start="2025-11-17T20:40:10.857035" elapsed="0.000052"/>
+</kw>
+<status status="NOT RUN" start="2025-11-17T20:40:10.856851" elapsed="0.000318"/>
+</branch>
+<status status="PASS" start="2025-11-17T20:40:10.855215" elapsed="0.002003"/>
+</if>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:10.857705" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-11-17T20:40:10.857364" elapsed="0.529812"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:10.852729" elapsed="0.534560"/>
+</kw>
+<kw name="Reset Counter" owner="resource">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:11.387810" level="INFO">Opening url 'http://localhost:5001'</msg>
+<arg>${HOME_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-17T20:40:11.387659" elapsed="0.100303"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css=form[action="/reset"] button</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-11-17T20:40:11.488163" elapsed="0.126844"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:11.615787" level="INFO">Clicking button 'Nollaa'.</msg>
+<arg>Nollaa</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T20:40:11.615407" elapsed="0.355294"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>nappia painettu 0 kertaa</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-11-17T20:40:11.970923" elapsed="0.066297"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:11.387464" elapsed="0.649901"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:10.852294" elapsed="1.185153"/>
+</kw>
+<test id="s1-s3-t1" name="When counter is set it shows the provided value" line="7">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:12.038281" level="INFO">Opening url 'http://localhost:5001'</msg>
+<arg>${HOME_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-11-17T20:40:12.038040" elapsed="0.088081"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:12.127410" level="INFO">Typing text '7' into text field 'name=value'.</msg>
+<arg>name=value</arg>
+<arg>7</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T20:40:12.126752" elapsed="0.300661"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:12.427953" level="INFO">Clicking button 'aseta'.</msg>
+<arg>aseta</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T20:40:12.427700" elapsed="0.361479"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-11-17T20:40:12.910609" level="INFO">Current page contains text 'nappia painettu 7 kertaa'.</msg>
+<arg>nappia painettu 7 kertaa</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-11-17T20:40:12.789439" elapsed="0.121367"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:12.037533" elapsed="0.873647"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-11-17T20:40:12.911915" elapsed="0.106840"/>
+</kw>
+<status status="PASS" start="2025-11-17T20:40:10.848942" elapsed="2.169936"/>
+</suite>
+<status status="PASS" start="2025-11-17T20:40:05.349432" elapsed="7.670424"/>
 </suite>
 <statistics>
 <total>
-<stat pass="3" fail="0" skip="0">All Tests</stat>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat name="Tests" id="s1" pass="3" fail="0" skip="0">Tests</stat>
+<stat name="Tests" id="s1" pass="4" fail="0" skip="0">Tests</stat>
 <stat name="Increment" id="s1-s1" pass="2" fail="0" skip="0">Tests.Increment</stat>
 <stat name="Reset" id="s1-s2" pass="1" fail="0" skip="0">Tests.Reset</stat>
+<stat name="Set" id="s1-s3" pass="1" fail="0" skip="0">Tests.Set</stat>
 </suite>
 </statistics>
 <errors>
